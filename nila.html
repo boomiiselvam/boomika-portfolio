@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nila Store – E-Commerce Website Concept</title>
+<style>
+:root{--bg:#fffaf8;--card:#fff;--text:#2a1f21;--muted:#7a6a6d;--accent:#d6455d;--soft:#fde4e8;--line:#efe2e0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171112;--card:#221a1c;--text:#f6eeee;--muted:#b9a5a8;--accent:#ff8fa3;--soft:#3a1d24;--line:#3a2c2f}}
+:root[data-theme="dark"]{--bg:#171112;--card:#221a1c;--text:#f6eeee;--muted:#b9a5a8;--accent:#ff8fa3;--soft:#3a1d24;--line:#3a2c2f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+.bar{display:flex;align-items:center;justify-content:space-between;height:58px}
+.logo{font-weight:800;font-size:22px;color:var(--accent)}
+.nav{display:flex;gap:18px;align-items:center;font-size:15px}
+.nav a{color:var(--muted)}.nav a.on{color:var(--text);font-weight:600}
+.cartbtn{position:relative;background:var(--soft);color:var(--accent);padding:7px 14px;border-radius:99px;font-weight:600}
+.btn{display:inline-block;background:var(--accent);color:var(--bg);border:0;padding:12px 22px;border-radius:10px;font-weight:600}
+.btn.alt{background:transparent;color:var(--text);border:1px solid var(--line)}
+.hero{display:grid;gap:20px;grid-template-columns:1.1fr .9fr;align-items:center;padding:34px 0}
+.hero h1{font-size:clamp(32px,7vw,52px);line-height:1.08;margin:6px 0 12px}
+.hero p{color:var(--muted);max-width:460px}
+.tile{border-radius:16px;display:grid;place-items:center;font-size:64px;aspect-ratio:1/1}
+.tile.big{font-size:110px}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h2{font-size:24px;margin:30px 0 14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--text);padding:7px 14px;border-radius:99px;font-size:14px}
+.chip.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:14px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;display:block}
+.pc .tile{font-size:52px;margin-bottom:8px}
+.pc b{display:block;font-size:14px;line-height:1.3}.pc small{color:var(--muted)}
+.price{font-weight:700;color:var(--accent)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.detail{display:grid;grid-template-columns:1fr 1fr;gap:26px;padding:24px 0}
+.opt{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.qty button{background:var(--card);color:var(--text);border:0;width:34px;height:34px;font-size:18px}
+.qty span{min-width:30px;text-align:center}
+.item{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:10px}
+.item .tile{width:70px;font-size:34px;flex:none}
+.sum{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.sum .row{margin-bottom:8px;color:var(--muted)}.sum .tot{color:var(--text);font-weight:700;font-size:18px;border-top:1px solid var(--line);padding-top:10px}
+.two{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:start}
+input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font:inherit;margin-bottom:10px}
+.err{color:#c2410c;font-size:14px;min-height:20px}
+.steps{display:flex;gap:6px;font-size:13px;color:var(--muted);margin:16px 0 6px;flex-wrap:wrap}.steps b{color:var(--accent)}
+.note{background:var(--soft);color:var(--accent);padding:8px 14px;font-size:13px;text-align:center}
+footer{margin-top:40px;border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);font-size:14px}
+@media(max-width:700px){.hero,.detail,.two{grid-template-columns:1fr}.hero .tile{order:-1;max-width:260px}}
+</style>
+</head>
+<body>
+<div class="note">Concept project by Boomika S · no real payments</div>
+<header><div class="wrap bar"><a class="logo" href="#home">nila.</a><div class="nav"><a href="#home" id="n-home">Home</a><a href="#shop" id="n-shop">Shop</a><a class="cartbtn" href="#cart" id="cc">Cart (0)</a></div></div></header>
+<main class="wrap" id="app"></main>
+<footer><div class="wrap">nila. · Everyday lifestyle essentials · A UI/UX concept by Boomika S</div></footer>
+<script>
+var P=[
+{id:1,n:'Aero Runner Shoes',c:'Footwear',p:3499,e:'👟',bg:'#fde3d3',d:'Lightweight daily trainers with a cushioned sole and breathable mesh.'},
+{id:2,n:'Wave Headphones',c:'Tech',p:2799,e:'🎧',bg:'#dbe8fb',d:'Over-ear wireless headphones with soft padding and 30-hour battery.'},
+{id:3,n:'Pulse Smart Watch',c:'Tech',p:4299,e:'⌚',bg:'#e3dcf7',d:'Tracks steps, sleep and heart rate with a bright always-on display.'},
+{id:4,n:'Linen Tote Bag',c:'Bags',p:1299,e:'👜',bg:'#f7e7c4',d:'A roomy everyday tote in natural linen with an inner zip pocket.'},
+{id:5,n:'Sun Round Sunglasses',c:'Accessories',p:999,e:'🕶️',bg:'#d9f0e0',d:'UV-protected round frames that suit every face shape.'},
+{id:6,n:'Glow Face Serum',c:'Care',p:699,e:'🧴',bg:'#fbdde6',d:'A light vitamin C serum for a fresh, even-looking glow.'},
+{id:7,n:'Canvas Backpack',c:'Bags',p:1899,e:'🎒',bg:'#d6ece9',d:'Water-resistant backpack with a padded laptop sleeve.'},
+{id:8,n:'Classic Cap',c:'Accessories',p:499,e:'🧢',bg:'#fde9c8',d:'Soft cotton cap with an adjustable strap.'}];
+var cart={},sel=1,cat='All',sort='feat',size='M',color='Teal',errMsg='';
+var $=function(i){return document.getElementById(i)};
+var R=function(n){return '₹'+n.toLocaleString('en-IN')};
+var byId=function(id){return P.filter(function(x){return x.id==id})[0]};
+function count(){return Object.keys(cart).reduce(function(a,k){return a+cart[k]},0)}
+function sub(){return Object.keys(cart).reduce(function(a,k){return a+cart[k]*byId(k).p},0)}
+function tile(p,big){return '<div class="tile'+(big?' big':'')+'" style="background:'+p.bg+'">'+p.e+'</div>'}
+function card(p){return '<a class="pc" href="#product" onclick="sel='+p.id+'">'+tile(p)+'<b>'+p.n+'</b><div class="row"><small>'+p.c+'</small><span class="price">'+R(p.p)+'</span></div></a>'}
+function add(id,q){cart[id]=(cart[id]||0)+q;if(cart[id]<=0)delete cart[id];draw()}
+function setCat(c){cat=c;draw()}
+function setSort(v){sort=v;draw()}
+function pick(k,v){if(k=='s')size=v;else color=v;draw()}
+function home(){return '<section class="hero"><div><span class="eyebrow">New season</span><h1>Everyday essentials, simply chosen.</h1><p>Shoes, tech, bags and care picks that make daily life easier. Free delivery above ₹2,999.</p><a class="btn" href="#shop">Shop now</a></div>'+tile(P[0],1)+'</section><h2>Shop by category</h2><div class="chips">'+['Footwear','Tech','Bags','Accessories','Care'].map(function(c){return '<a class="chip" href="#shop" onclick="cat=\''+c+'\'">'+c+'</a>'}).join('')+'</div><h2>Featured</h2><div class="grid">'+P.slice(0,4).map(card).join('')+'</div>'}
+function shop(){var cs=['All','Footwear','Tech','Bags','Accessories','Care'];var l=P.filter(function(p){return cat=='All'||p.c==cat});if(sort=='lo')l.sort(function(a,b){return a.p-b.p});if(sort=='hi')l.sort(function(a,b){return b.p-a.p});return '<h2>Shop</h2><div class="chips">'+cs.map(function(c){return '<button class="chip'+(c==cat?' on':'')+'" onclick="setCat(\''+c+'\')">'+c+'</button>'}).join('')+'</div><div class="row" style="margin-bottom:12px"><small style="color:var(--muted)">'+l.length+' products</small><select onchange="setSort(this.value)" class="chip"><option value="feat"'+(sort=='feat'?' selected':'')+'>Featured</option><option value="lo"'+(sort=='lo'?' selected':'')+'>Price: low to high</option><option value="hi"'+(sort=='hi'?' selected':'')+'>Price: high to low</option></select></div><div class="grid">'+l.map(card).join('')+'</div>'}
+function product(){var p=byId(sel);var opts=function(k,arr,cur){return '<div class="opt">'+arr.map(function(v){return '<button class="chip'+(v==cur?' on':'')+'" onclick="pick(\''+k+'\',\''+v+'\')">'+v+'</button>'}).join('')+'</div>'};return '<p style="margin-top:16px"><a href="#shop" style="color:var(--accent)">← Back to shop</a></p><section class="detail">'+tile(p,1)+'<div><span class="eyebrow">'+p.c+'</span><h1 style="margin:6px 0">'+p.n+'</h1><div class="price" style="font-size:24px">'+R(p.p)+'</div><p style="color:var(--muted)">'+p.d+'</p><b>Size</b>'+opts('s',['S','M','L'],size)+'<b>Colour</b>'+opts('c',['Teal','Sand','Charcoal'],color)+'<button class="btn" onclick="add('+p.id+',1);location.hash=\'cart\'">Add to cart</button></div></section><h2>You may also like</h2><div class="grid">'+P.filter(function(x){return x.id!=p.id}).slice(0,4).map(card).join('')+'</div>'}
+function cartV(){var ks=Object.keys(cart);if(!ks.length)return '<h2>Your cart</h2><p style="color:var(--muted)">Your cart is empty.</p><a class="btn" href="#shop">Start shopping</a>';var s=sub(),sh=s>=2999?0:99;return '<div class="steps"><b>1 Cart</b> › 2 Checkout › 3 Done</div><h2>Your cart</h2><div class="two"><div>'+ks.map(function(k){var p=byId(k);return '<div class="item">'+tile(p)+'<div style="flex:1"><b>'+p.n+'</b><div class="price">'+R(p.p)+'</div><div class="qty" style="margin-top:6px"><button onclick="add('+k+',-1)">−</button><span>'+cart[k]+'</span><button onclick="add('+k+',1)">+</button></div></div><button class="chip" onclick="add('+k+',-'+cart[k]+')">Remove</button></div>'}).join('')+'</div><div class="sum"><div class="row"><span>Subtotal</span><span>'+R(s)+'</span></div><div class="row"><span>Delivery</span><span>'+(sh?R(sh):'Free')+'</span></div><div class="row tot"><span>Total</span><span>'+R(s+sh)+'</span></div><a class="btn" style="width:100%;text-align:center" href="#checkout">Checkout</a></div></div>'}
+function checkout(){if(!count())return cartV();var s=sub(),sh=s>=2999?0:99;return '<div class="steps">1 Cart › <b>2 Checkout</b> › 3 Done</div><h2>Checkout</h2><div class="two"><div><input id="f-n" placeholder="Full name"><input id="f-p" placeholder="Phone number" inputmode="tel"><input id="f-a" placeholder="Address"><input id="f-c" placeholder="City"><input id="f-z" placeholder="Pincode" inputmode="numeric"><b>Payment</b><div class="opt"><label><input type="radio" name="pay" checked style="width:auto;margin:0 6px 0 0">UPI</label><label><input type="radio" name="pay" style="width:auto;margin:0 6px 0 0">Cash on delivery</label></div><div class="err" id="err"></div></div><div class="sum"><div class="row"><span>Items ('+count()+')</span><span>'+R(s)+'</span></div><div class="row"><span>Delivery</span><span>'+(sh?R(sh):'Free')+'</span></div><div class="row tot"><span>Total</span><span>'+R(s+sh)+'</span></div><button class="btn" style="width:100%" onclick="place()">Place order</button></div></div>'}
+function place(){var ids=['f-n','f-p','f-a','f-c','f-z'];var ok=ids.every(function(i){return $(i).value.trim()});if(!ok){$('err').textContent='Please fill in all the details.';return}errMsg=$('f-n').value.trim();cart={};location.hash='done'}
+function done(){var t=document.createElement('span');t.textContent=errMsg||'there';return '<section style="text-align:center;padding:60px 0"><div class="tile" style="font-size:56px;margin:0 auto 16px;width:110px;background:var(--soft)">✅</div><h1>Order placed!</h1><p style="color:var(--muted)">Thank you, '+t.innerHTML+'. This is a concept project, so no real order was made.</p><a class="btn" href="#home">Back to home</a></section>'}
+function draw(){var h=location.hash.slice(1)||'home';var v={home:home,shop:shop,product:product,cart:cartV,checkout:checkout,done:done}[h]||home;$('app').innerHTML=v();$('cc').textContent='Cart ('+count()+')';$('n-home').className=h=='home'?'on':'';$('n-shop').className=(h=='shop'||h=='product')?'on':''}
+window.addEventListener('hashchange',function(){draw();window.scrollTo(0,0)});
+draw();
+</script>
+</body>
+</html>
